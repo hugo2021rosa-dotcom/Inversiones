@@ -1,4 +1,4 @@
-// v2: carga siempre la última versión si hay internet; usa la copia guardada solo sin conexión
+// v3: carga siempre la última versión si hay internet; usa la copia guardada solo sin conexión
 const CACHE = "inversiones-v4";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "firebase-config.js"];
 
