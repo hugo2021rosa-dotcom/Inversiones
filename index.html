@@ -262,6 +262,7 @@ function positions(){
 }
 
 function pie(items){
+  items=items.slice().sort(function(a,b){return b.v-a.v});
   var tot=items.reduce(function(a,b){return a+b.v},0);
   if(!tot)return '<div class="empty">Sin datos todavía</div>';
   var a0=-Math.PI/2,sv="",lg="";
