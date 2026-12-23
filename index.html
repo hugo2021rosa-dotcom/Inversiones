@@ -74,6 +74,17 @@ select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px
 .line.res{border-top:1px solid var(--border);margin-top:6px;padding-top:12px;font-size:17px}
 .warn{color:var(--neg);font-size:14px;font-weight:600}
 </style>
+<script>
+// Si un móvil abre la app con ancho de ordenador, se amplía para que se lea bien
+(function(){
+  function ajustar(){
+    var w=window.innerWidth,h=window.innerHeight;
+    var movil=navigator.maxTouchPoints>0&&w>=700&&h/w>1.6;
+    document.documentElement.style.zoom=movil?w/412:"";
+  }
+  window.addEventListener("resize",ajustar);ajustar();
+})();
+</script>
 </head>
 <body>
 <main>
