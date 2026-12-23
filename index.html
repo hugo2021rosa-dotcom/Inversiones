@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f5c4d">
+<meta name="theme-color" content="#4f46e5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Inversiones">
@@ -12,9 +12,9 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#f4f4f1;--card:#ffffff;--fg:#151823;--muted:#6b7280;--border:#e5e7ee;--pos:#059669;--neg:#dc2626;--acc:#0f5c4d;--inp:#f4f4f1;--posbg:#d1fae5;--negbg:#fee2e2}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0d13;--card:#161924;--fg:#eef0f6;--muted:#9aa1b2;--border:#262b3a;--pos:#34d399;--neg:#f87171;--acc:#5fc2a8;--inp:#0f121a;--posbg:#064e3b;--negbg:#7f1d1d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b0d13;--card:#161924;--fg:#eef0f6;--muted:#9aa1b2;--border:#262b3a;--pos:#34d399;--neg:#f87171;--acc:#5fc2a8;--inp:#0f121a;--posbg:#064e3b;--negbg:#7f1d1d;color-scheme:dark}
+:root{--bg:#f3f4f8;--card:#ffffff;--fg:#151823;--muted:#6b7280;--border:#e5e7ee;--pos:#059669;--neg:#dc2626;--acc:#4f46e5;--inp:#f3f4f8;--posbg:#d1fae5;--negbg:#fee2e2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0d13;--card:#161924;--fg:#eef0f6;--muted:#9aa1b2;--border:#262b3a;--pos:#34d399;--neg:#f87171;--acc:#818cf8;--inp:#0f121a;--posbg:#064e3b;--negbg:#7f1d1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d13;--card:#161924;--fg:#eef0f6;--muted:#9aa1b2;--border:#262b3a;--pos:#34d399;--neg:#f87171;--acc:#818cf8;--inp:#0f121a;--posbg:#064e3b;--negbg:#7f1d1d;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -22,25 +22,25 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-
 main{max-width:640px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px))}
 h2{font-size:15px;margin:0 0 12px;letter-spacing:.2px}
 .view{display:none}.view.on{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
-.hero{padding:10px 2px 18px;margin-bottom:14px;border-bottom:2px solid var(--fg)}
-.hero small{color:var(--muted);font-size:13px}
-.big{font-size:38px;font-weight:700;letter-spacing:-.5px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:4px 16px}
-.chip{font-size:14px;color:var(--muted)}
-.chip.pos{color:var(--pos);font-weight:700}.chip.neg{color:var(--neg);font-weight:700}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#db2777);color:#fff;border-radius:22px;padding:22px 20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(79,70,229,.35)}
+.hero small{opacity:.8;font-size:13px}
+.big{font-size:36px;font-weight:800;letter-spacing:-1px;margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
 .pos{color:var(--pos)}.neg{color:var(--neg)}.muted{color:var(--muted)}
 .pill{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--inp)}
 .pill.pos{background:var(--posbg)}.pill.neg{background:var(--negbg)}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form .full{grid-column:1/-1}
 label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
-input{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--inp);color:var(--fg);font-size:16px}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.auto{padding:14px;border-radius:14px;background:var(--inp);display:flex;justify-content:space-between;align-items:center}
+input{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--inp);color:var(--fg);font-size:16px;outline:none}
+input:focus{border-color:var(--acc)}
+.auto{padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(219,39,119,.12));display:flex;justify-content:space-between;align-items:center}
 .auto b{font-size:22px}
-button.main{width:100%;padding:15px;border:0;border-radius:14px;background:var(--acc);color:var(--card);font-size:16px;font-weight:700;cursor:pointer}
+button.main{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 button.x{border:0;background:var(--negbg);color:var(--neg);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.item{border-left:5px solid var(--acc)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
 .top b{font-size:17px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
@@ -64,7 +64,7 @@ nav div{display:flex;width:100%;max-width:640px}
 nav button{flex:1;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;padding:4px 0;cursor:pointer}
 nav button i{display:block;font-style:normal;font-size:21px;margin-bottom:1px}
 nav button.on{color:var(--acc)}
-select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--inp);color:var(--fg);font-size:16px}
+select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--inp);color:var(--fg);font-size:16px;outline:none}
 .sm{border:0;background:var(--inp);color:var(--acc);border:1px solid var(--border);border-radius:12px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer}
 .det{margin-top:12px;border-top:1px solid var(--border);padding-top:8px}
 .det summary{cursor:pointer;font-weight:700;color:var(--acc);font-size:14px;padding:4px 0}
@@ -74,17 +74,6 @@ select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px
 .line.res{border-top:1px solid var(--border);margin-top:6px;padding-top:12px;font-size:17px}
 .warn{color:var(--neg);font-size:14px;font-weight:600}
 </style>
-<script>
-// Si un móvil abre la app con ancho de ordenador, se amplía para que se lea bien
-(function(){
-  function ajustar(){
-    var w=window.innerWidth,h=window.innerHeight;
-    var movil=navigator.maxTouchPoints>0&&w>=700&&h/w>1.6;
-    document.documentElement.style.zoom=movil?w/412:"";
-  }
-  window.addEventListener("resize",ajustar);ajustar();
-})();
-</script>
 </head>
 <body>
 <main>
@@ -99,7 +88,7 @@ select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px
 <section class="view" id="v-posiciones">
   <div class="card">
     <h2>Valor actual total en Trade Republic</h2>
-    <input type="text" inputmode="decimal" id="tr" aria-label="Valor actual total en Trade Republic" placeholder="Opcional · cópialo de la app">
+    <input type="text" inputmode="decimal" id="tr" placeholder="Opcional · cópialo de la app">
     <p class="note">Si lo rellenas, se usa como valor de tu cartera. Trade Republic no ofrece una conexión pública, así que no puedo leer tu cuenta: los precios se escriben a mano.</p>
   </div>
   <div id="pos"></div>
@@ -113,13 +102,13 @@ select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px
   <div class="card">
     <h2>Simular una venta</h2>
     <div class="form">
-      <div class="full"><label for="s-accion">Acción</label><select id="s-accion"></select></div>
-      <div class="full"><label for="s-cant">Cantidad a vender</label>
+      <div class="full"><label>Acción</label><select id="s-accion"></select></div>
+      <div class="full"><label>CANTIDAD a vender</label>
         <div style="display:flex;gap:8px"><input type="text" inputmode="decimal" id="s-cant" placeholder="0"><button class="sm" id="s-all" type="button">Todas</button></div>
         <p class="note" id="s-have"></p></div>
-      <div><label for="s-pv">Precio de venta</label><input type="text" inputmode="decimal" id="s-pv" placeholder="0,00"></div>
-      <div><label for="s-cv">Comisión de venta</label><input type="text" inputmode="decimal" id="s-cv" value="1,00"></div>
-      <div class="full"><label for="s-tax">Impuestos retenidos (% sobre la ganancia)</label><input type="text" inputmode="decimal" id="s-tax" value="19"></div>
+      <div><label>P.V (precio de venta)</label><input type="text" inputmode="decimal" id="s-pv" placeholder="0,00"></div>
+      <div><label>C.V (comisión de venta)</label><input type="text" inputmode="decimal" id="s-cv" value="1,00"></div>
+      <div class="full"><label>Impuestos retenidos (% sobre la ganancia)</label><input type="text" inputmode="decimal" id="s-tax" value="19"></div>
     </div>
   </div>
   <div class="card" id="s-res"></div>
@@ -130,16 +119,16 @@ select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px
   <div class="card">
     <h2>Nueva operación</h2>
     <div class="form">
-      <div><label for="f-fecha">Fecha</label><input type="date" id="f-fecha"></div>
-      <div><label for="f-accion">Acción</label><input type="text" id="f-accion" placeholder="Ej. AAPL" autocapitalize="characters"></div>
-      <div><label for="f-di">Dinero invertido</label><input type="text" inputmode="decimal" id="f-di" placeholder="0,00"></div>
-      <div><label for="f-com">Comisión</label><input type="text" inputmode="decimal" id="f-com" placeholder="0,00"></div>
-      <div><label for="f-cant">Cantidad</label><input type="text" inputmode="decimal" id="f-cant" placeholder="0"></div>
-      <div><label for="f-pc">Precio de compra</label><input type="text" inputmode="decimal" id="f-pc" placeholder="0,00"></div>
-      <div class="full auto"><span>Total <span class="muted">(automático)</span></span><b id="p-total">–</b></div>
+      <div><label>Fecha</label><input type="date" id="f-fecha"></div>
+      <div><label>Acción</label><input type="text" id="f-accion" placeholder="Ej. AAPL" autocapitalize="characters"></div>
+      <div><label>D.I</label><input type="text" inputmode="decimal" id="f-di" placeholder="0,00"></div>
+      <div><label>Comisión</label><input type="text" inputmode="decimal" id="f-com" placeholder="0,00"></div>
+      <div><label>CANTIDAD</label><input type="text" inputmode="decimal" id="f-cant" placeholder="0"></div>
+      <div><label>P.C</label><input type="text" inputmode="decimal" id="f-pc" placeholder="0,00"></div>
+      <div class="full auto"><span>TOTAL.D <span class="muted">(automático)</span></span><b id="p-total">–</b></div>
       <div class="full"><button class="main" id="add">Guardar operación</button></div>
     </div>
-    <p class="note">Total = dinero invertido + comisión</p>
+    <p class="note">TOTAL.D = D.I + Comisión</p>
   </div>
   <div class="card">
     <h2>Copia de seguridad</h2>
@@ -154,15 +143,15 @@ select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px
 
 </main>
 <nav><div>
-  <button data-tab="resumen" class="on"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i>Resumen</button>
-  <button data-tab="posiciones"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v12H3zM9 8V4h6v4"/></svg></i>Posiciones</button>
-  <button data-tab="ops"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></i>Operaciones</button>
-  <button data-tab="venta"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6a7 7 0 100 12M4 10h9M4 14h9"/></svg></i>Venta</button>
-  <button data-tab="add"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i>Añadir</button>
+  <button data-tab="resumen" class="on"><i>📈</i>Resumen</button>
+  <button data-tab="posiciones"><i>💼</i>Posiciones</button>
+  <button data-tab="ops"><i>🧾</i>Operaciones</button>
+  <button data-tab="venta"><i>💶</i>Venta</button>
+  <button data-tab="add"><i>➕</i>Añadir</button>
 </div></nav>
 
 <script>
-var COLORS=["#0f5c4d","#f59e0b","#10b981","#ef4444","#3b6ea8","#06b6d4","#9a6b4f","#84cc16","#f97316","#64748b"];
+var COLORS=["#4f46e5","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4","#ec4899","#84cc16","#f97316","#64748b"];
 var state={ops:[],prices:{},tr:null,sales:[],tax:19};
 var cloudReady=false,unsub=null;
 var $=function(s){return document.querySelector(s)};
@@ -181,7 +170,7 @@ var openSet={};var lastVenta=null;
 function opPc(o){return (o.pc!==undefined&&o.pc!==null)?o.pc:(o.cant?o.di/o.cant:0)}
 function detOps(p){
   var rows=p.ops.slice().sort(function(a,b){return a.fecha<b.fecha?1:-1}).map(function(o){
-    return '<div class="orow"><span>'+fdate(o.fecha)+'</span><b>'+q(o.cant)+' acc.</b><span>Precio '+eur(opPc(o))+'</span></div>';
+    return '<div class="orow"><span>'+fdate(o.fecha)+'</span><b>'+q(o.cant)+' acc.</b><span>P.C '+eur(opPc(o))+'</span></div>';
   }).join("");
   return '<details class="det" data-d="'+esc(p.name)+'"'+(openSet[p.name]?' open':'')+'><summary>Ver operaciones ('+p.ops.length+')</summary>'+rows+
     '<div class="orow"><b>Total</b><b>'+q(p.cant)+' acciones</b><span></span></div></details>';
@@ -302,7 +291,7 @@ function renderMain(){
   var known=hasTr||anyP;
   var pl=val-inv,plp=inv?pl/inv*100:0;
   $("#hero").innerHTML='<small>Valor de la cartera</small><div class="big">'+(ps.length?eur(val):"0,00 €")+'</div><div class="chips">'+
-    (known&&ps.length?'<span class="chip '+cls(pl)+'">'+(pl>=0?"▲":"▼")+" "+eur(pl)+" · "+pct(plp)+'</span>':'')+
+    (known&&ps.length?'<span class="chip">'+(pl>=0?"▲":"▼")+" "+eur(pl)+" · "+pct(plp)+'</span>':'')+
     '<span class="chip">Invertido '+eur(inv)+'</span><span class="chip">'+ps.length+' posiciones</span></div>';
 
   var ops=state.ops.map(function(o,i){return {o:o,i:i}}).sort(function(a,b){return a.o.fecha<b.o.fecha?1:-1});
@@ -310,20 +299,20 @@ function renderMain(){
   if(!ops.length)h='<div class="empty card">Aún no hay operaciones.<br>Pulsa «Añadir» para registrar la primera.</div>';
   ops.forEach(function(r){
     var o=r.o,pc=(o.pc!==undefined&&o.pc!==null)?o.pc:(o.cant?o.di/o.cant:0);
-    h+='<div class="card"><div class="top"><div><b>'+esc(o.accion)+'</b><div class="muted" style="font-size:13px">'+fdate(o.fecha)+'</div></div><button class="x" data-del="'+r.i+'">Eliminar</button></div>'+
-      '<div class="g"><div><small>Dinero invertido</small><span>'+eur(o.di)+'</span></div><div><small>Comisión</small><span>'+eur(o.com)+'</span></div><div><small>Total con comisión</small><span>'+eur(o.di+o.com)+'</span></div></div>'+
-      '<div class="g"><div><small>Cantidad</small><span>'+q(o.cant)+'</span></div><div><small>Precio de compra</small><span>'+eur(pc)+'</span></div></div></div>';
+    h+='<div class="card item"><div class="top"><div><b>'+esc(o.accion)+'</b><div class="muted" style="font-size:13px">'+fdate(o.fecha)+'</div></div><button class="x" data-del="'+r.i+'">Eliminar</button></div>'+
+      '<div class="g"><div><small>D.I</small><span>'+eur(o.di)+'</span></div><div><small>Comisión</small><span>'+eur(o.com)+'</span></div><div><small>TOTAL.D</small><span>'+eur(o.di+o.com)+'</span></div></div>'+
+      '<div class="g"><div><small>Cantidad</small><span>'+q(o.cant)+'</span></div><div><small>P.C</small><span>'+eur(pc)+'</span></div></div></div>';
   });
   $("#ops").innerHTML=h;
 
   var t="";
   if(!ps.length)t='<div class="empty card">Añade una operación para ver tus posiciones.</div>';
   ps.forEach(function(p){
-    t+='<div class="card"><div class="top"><b>'+esc(p.name)+'</b>'+
+    t+='<div class="card item" style="border-left-color:'+col(p.i)+'"><div class="top"><b>'+esc(p.name)+'</b>'+
       (p.has?'<span class="pill '+cls(p.pl)+'">'+pct(p.plp)+'</span>':'<span class="pill muted">Sin precio</span>')+'</div>'+
-      '<div class="g"><div><small>Cantidad</small><span>'+q(p.cant)+'</span></div><div><small>Total con comisión</small><span>'+eur(p.total)+'</span></div><div><small>Precio medio</small><span>'+eur(p.pc)+'</span></div></div>'+
-      (p.has?'<div class="g"><div><small>Valor</small><span>'+eur(p.value)+'</span></div><div><small>Ganancia</small><span class="'+cls(p.pl)+'">'+eur(p.pl)+'</span></div></div>':'')+
-      '<label>Precio actual<input type="text" inputmode="decimal" data-price="'+esc(p.name)+'" value="'+(p.has?String(p.price).replace(".",","):"")+'" placeholder="0,00"></label>'+detOps(p)+'</div>';
+      '<div class="g"><div><small>Cantidad</small><span>'+q(p.cant)+'</span></div><div><small>TOTAL.D</small><span>'+eur(p.total)+'</span></div><div><small>P.C medio</small><span>'+eur(p.pc)+'</span></div></div>'+
+      (p.has?'<div class="g"><div><small>Valor</small><span>'+eur(p.value)+'</span></div><div><small>B/P</small><span class="'+cls(p.pl)+'">'+eur(p.pl)+'</span></div></div>':'')+
+      '<label>Precio actual</label><input type="text" inputmode="decimal" data-price="'+esc(p.name)+'" value="'+(p.has?String(p.price).replace(".",","):"")+'" placeholder="0,00">'+detOps(p)+'</div>';
   });
   $("#pos").innerHTML=t;
   if(document.activeElement!==$("#tr"))$("#tr").value=hasTr?String(state.tr).replace(".",","):"";
@@ -385,10 +374,10 @@ function calcVenta(){
   var ps=positions(),name=$("#s-accion").value,p=ps.filter(function(x){return x.name===name})[0];
   var out=$("#s-res");lastVenta=null;
   if(!p||!(p.cant>0)){$("#s-have").textContent="";out.innerHTML='<div class="empty">Añade una compra para poder simular ventas.</div>';return}
-  $("#s-have").textContent="Tienes "+q(p.cant)+" acciones · Precio medio "+eur(p.pc);
+  $("#s-have").textContent="Tienes "+q(p.cant)+" acciones · P.C medio "+eur(p.pc);
   var cant=num($("#s-cant").value),pv=num($("#s-pv").value),cv=num($("#s-cv").value),tax=num($("#s-tax").value);
   if(cant>p.cant+1e-9){out.innerHTML='<p class="warn">Solo tienes '+q(p.cant)+' acciones de '+esc(p.name)+'.</p>';return}
-  if(!cant||!pv){out.innerHTML='<div class="empty">Escribe la cantidad y el precio de venta para calcular el beneficio.</div>';return}
+  if(!cant||!pv){out.innerHTML='<div class="empty">Escribe la cantidad y el P.V para calcular el beneficio.</div>';return}
   var lots=p.ops.map(function(o,i){return {o:o,i:i}}).sort(function(a,b){return a.o.fecha<b.o.fecha?-1:(a.o.fecha>b.o.fecha?1:a.i-b.i)});
   var resto=cant,coste=0,comCompra=0,det="",plan=[];
   lots.forEach(function(l){
@@ -397,7 +386,7 @@ function calcVenta(){
     var cm=l.o.cant?(l.o.com||0)*t/l.o.cant:0,cl=t*pc+cm,ga=t*pv-cl;
     coste+=t*pc;comCompra+=cm;resto=r8(resto-t);plan.push({o:l.o,t:t});
     det+='<div class="orow"><span>'+fdate(l.o.fecha)+'</span><b>'+q(t)+' × '+eur(pc)+'</b><span>'+eur(cl)+'</span></div>'+
-      '<div class="orow" style="font-size:12px"><span class="muted">Precio con comisión: '+eur(cl/t)+'</span><span class="'+cls(ga)+'">'+(ga>=0?"ganas ":"pierdes ")+eur(Math.abs(ga))+'</span></div>';
+      '<div class="orow" style="font-size:12px"><span class="muted">P.C con comisión: '+eur(cl/t)+'</span><span class="'+cls(ga)+'">'+(ga>=0?"ganas ":"pierdes ")+eur(Math.abs(ga))+'</span></div>';
   });
   var ingreso=cant*pv,costeT=coste+comCompra;
   var bruto=ingreso-cv-costeT,imp=bruto>0?bruto*tax/100:0;
@@ -440,7 +429,7 @@ function preview(){
 
 $("#add").addEventListener("click",function(){
   var a=$("#f-accion").value.trim(),di=num($("#f-di").value),c=num($("#f-cant").value);
-  if(!a||!di||!c){alert("Rellena Acción, Dinero invertido y Cantidad.");return}
+  if(!a||!di||!c){alert("Rellena Acción, D.I y CANTIDAD.");return}
   var pc=num($("#f-pc").value)||di/c;
   state.ops.push({fecha:$("#f-fecha").value||new Date().toISOString().slice(0,10),accion:a,di:di,com:num($("#f-com").value),cant:c,pc:pc});
   ["#f-accion","#f-di","#f-com","#f-cant","#f-pc"].forEach(function(s){$(s).value=""});
